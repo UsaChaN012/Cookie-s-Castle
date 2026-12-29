@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Rocko;src:url('ingredient/grade/RockoUltraFLF.ttf');font-display:swap}
 :root{--brown:#572900;--maroon:#532929;--g1:#d9d9d9;--g2:#999;--sky:#bfe3ee;--sky2:#a5d3e2;--ink:#1c1108;--gold:#ffc93c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--sky);color:var(--ink);font:400 16px/1.6 Mitr,"Leelawadee UI","Noto Sans Thai",sans-serif;overflow-y:scroll}
@@ -101,12 +102,16 @@ main{padding-block:12px 60px}
 .none{background:#fff;border-radius:26px;padding:44px 20px;text-align:center}
 .none button{margin-top:10px;background:var(--maroon);color:#fff}
 .src{font-size:13.5px;color:#26444f;max-width:75ch}.src a{color:inherit}
-dialog{border:0;border-radius:26px;padding:0;width:min(620px,calc(100vw - 28px));max-height:calc(100dvh - 40px);color:inherit;box-shadow:0 14px 50px #0006}
+dialog{border:0;border-radius:26px;padding:0;width:min(720px,calc(100vw - 28px));max-height:calc(100dvh - 40px);color:inherit;box-shadow:0 14px 50px #0006}
+dialog[open]:not(.pk){display:flex;flex-direction:column;overflow:hidden}
 dialog::backdrop{background:#2a1400b3}
-.dh{display:flex;gap:18px;align-items:center;background:var(--g1);padding:20px 60px 20px 22px}
+.dh{flex:none;display:flex;gap:18px;align-items:center;background:var(--g1);padding:20px 60px 20px 22px}
 .dh .tr{width:108px;flex:none}.dh h2{margin:0;font-size:21px;font-weight:600;line-height:1.35}.dh p{margin:4px 0 0;font-size:14.5px}
 .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px;line-height:1}
-.db{padding:18px 22px 22px;display:grid;gap:14px}
+.db{padding:18px 12px 22px;display:grid;grid-auto-rows:max-content;grid-template-columns:minmax(0,1fr);gap:14px;overflow-y:auto;scrollbar-width:thin;scrollbar-gutter:stable both-edges}
+/* แถวคู่: 2 กล่องกว้างเท่ากันและสูงเท่ากัน ถ้าเหลือกล่องเดียวจะเต็มความกว้าง */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.duo:empty{display:none}.duo>:last-child:nth-child(odd){grid-column:1/-1}
+.inf{border-radius:14px;overflow:hidden;background:#f3f3f3}.inf h3{margin:0;font-size:14px;font-weight:500;background:var(--g1);color:#4f4f4f;padding:4px 14px}.inf>p,.inf>div{padding:12px 14px 14px;font-size:15px}
 .ef{border-radius:14px;overflow:hidden;background:var(--maroon);color:#fff}
 .ef.b{background:#6b3d00}
 .ef h3{margin:0;font-size:14px;font-weight:500;background:var(--g1);color:#4f4f4f;padding:4px 14px}
@@ -123,12 +128,62 @@ nav{flex:1 0 100%;order:2}h1{flex:1}
  main,.tools{padding-inline:12px}.row>b{min-width:100%}
  .card{grid-template-columns:1fr;scroll-margin-top:190px}.left{border-radius:26px 26px 0 0;margin:0}.pic{min-height:200px}
  .foot{border-radius:0 0 26px 26px;margin:0;padding-left:22px}.side{grid-template-columns:1fr}.side .combo{grid-column:1;grid-row:auto}.txt p{font-size:17px}
- .cats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding:3px 12px}.cats>b{min-width:auto}
+.cats>b{flex-basis:100%}
  .seg.av{width:100%}.seg.av button{flex:1;padding:4px 6px;font-size:14px;line-height:1.35}
  .grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));padding:16px 8px}.it .tr{width:78px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .fan{max-width:1280px;margin:auto;padding:0 20px 34px;font-size:13.5px;color:#26444f}
+/* ---------- แผ่นค้นหาและตัวกรอง */
+.pan{background:#fff;border-radius:26px;padding:18px 22px;display:grid;gap:14px}
+.pan .sr{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.pan .search{flex:1 1 300px;max-width:560px}
+.pan .search input,.pan select,.pan .chip{background:#ececec}.pan select{height:44px;border-radius:22px;padding:0 14px}
+.pan .chip:hover{background:#e0e0e0}.pan .chip[aria-pressed=true]{background:var(--maroon);color:#fff}
+.pan .row+.row{border-top:1px solid #ececec;padding-top:14px}.pan .count{margin:0 0 0 auto}
+.pan .chip.g{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:3px 13px;border-radius:14px}.pan .chip.g i{font-style:normal}.pan .chip.g img{width:34px;height:34px}.pan .chip.ex img{border-radius:8px}
+.pan .seg.av{background:#ececec}.pan .chip.dr{display:inline-flex;align-items:center;gap:6px}.pan .chip.dr img{width:30px;height:30px}
+.lns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.lns span{background:#ececec;border-radius:13px;padding:2px 12px;min-height:28px;font-size:14px;font-weight:500}
+.lns .mx{background:#f3d9a8}
+.dh .pc{width:108px;height:108px;flex:none;background:#fff;border-radius:22px;display:grid;place-items:center;position:relative}.dh .pc>img:first-child{max-width:88px;max-height:88px}.dh .pc .gr{position:absolute;left:-7px;top:-7px;width:36px;height:36px}
+.dh .pc.mc{background:none}.dh .lns{justify-content:flex-start;margin-top:8px}.dh .lns span{background:#fff}.dh .lns .mx{background:#f3d9a8}.db .sty{white-space:pre-line}.lk .cb{display:block;font-weight:400;font-size:14.5px}
+/* ---------- วัตถุดิบวิวัฒนาการ ตาม example _ingredient_frame guide line.png */
+.ing>div{padding-block:18px;display:flex;justify-content:center;gap:4px;align-items:flex-start}
+.ing>div>i{font:20px/1 Rocko,sans-serif;color:#8a5a22;margin-top:23px}
+.ing button{flex:0 1 90px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.35;border-radius:14px}.ing button:hover .mc,.ing button:hover .tr{transform:translateY(-2px)}.ing .tr,.ing .mc{width:66px;max-width:100%}
+.mc{position:relative;display:block;width:92px;max-width:100%;aspect-ratio:1}.mc img{position:absolute}.mc .bg{inset:0;width:100%;height:100%}.mc .mt{inset:14%;width:72%;height:72%;object-fit:contain}
+.mc .gt{right:0;top:-5%;width:100%;height:100%}.mc em{position:absolute;right:1%;top:31%;font:400 15px/1 Rocko,sans-serif;color:#fff;-webkit-text-stroke:4px #6d6d6d;paint-order:stroke fill;letter-spacing:.3px}
+.ing .mc em{font-size:11px;-webkit-text-stroke-width:3px}.dh .pc .mc{width:108px}
+.mat article{position:relative}.mat .us{font-size:13.5px;font-weight:500;color:var(--maroon);text-align:left;margin-top:4px}.mat .us::after{content:"";position:absolute;inset:0;border-radius:20px}.mat article:has(.us:hover){box-shadow:0 0 0 3px var(--gold)}
+.ug{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 8px}.ug .it{width:100px}
+/* ---------- ค่าอัปเกรดบูสเตอร์ */
+.cst{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:500;font-size:15px;font-variant-numeric:tabular-nums;flex-wrap:wrap}.cst img,.tot img{width:22px;height:22px;transform:scale(1.45)}
+.tot{background:var(--brown);color:#fff;border-radius:26px;padding:18px 24px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px 40px;align-items:center}
+.tot div{display:grid}.tot span{font-size:14.5px;color:#ffe9c9}.tot b{font-size:18px;font-weight:600;display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}.tot div:first-child b{font-size:28px;line-height:1.3}.tot div:first-child img{width:30px;height:30px}
+/* ---------- หอคอยคลื่นน้ำแข็ง */
+.rw{width:52px;height:52px;position:relative;display:grid;place-items:center;flex:none}.rw>img{width:100%;height:100%;object-fit:contain}.rw .tr{width:100%}
+.re{display:flex;align-items:center;text-align:center;font-size:13.5px;line-height:1.35;border-radius:12px;color:inherit}.rn{display:flex;flex-direction:column}.rn b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stars{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 0 4px;padding:0;list-style:none}
+.stars li{flex:0 0 calc((100% - 60px)/7);background:#eaf6fa;border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:8px}.sn{font-weight:600;font-size:17px;color:#0e5673}
+.stars .re{flex:1;flex-direction:column;gap:8px;width:100%}.stars .rn{flex:1;width:100%;gap:2px}.stars .rn>span{flex:1;display:grid;place-items:center;min-height:37px}
+.twr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:16px}
+.twr article{background:#fff;border-radius:22px;overflow:hidden;scroll-margin-top:140px}
+.twr header{position:static;display:flex;align-items:center;gap:12px;padding:8px 16px;background:#d6edf5;color:var(--ink)}.twr .y header{background:#ffe08a}.twr .r header{background:#f0b3b3}.twr .t header{background:var(--maroon);color:#fff}
+.twr header img{width:58px;height:58px;object-fit:contain}.twr h3{margin:0;font-size:20px;font-weight:600;line-height:1.3}.twr header p{margin:0;font-size:13.5px;line-height:1.4}
+.twr ol{list-style:none;margin:0;padding:6px 16px 10px}.twr li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;min-height:70px;padding:6px 0;font-size:15px;line-height:1.45}.twr li+li{border-top:1px solid #ececec}
+.twr li>span:first-child,.rn>span{text-wrap:balance}.twr .re{display:grid;grid-template-columns:44px 1fr;gap:10px;width:172px;text-align:left;line-height:1.3}.twr .rw{width:44px;height:44px}
+.all{columns:3;column-gap:34px;list-style:none;margin:10px 0 0;padding:0}.all li{display:flex;align-items:center;gap:12px;height:46px;break-inside:avoid;font-size:15px;line-height:1.3}.all .rw{width:38px;height:38px}.all b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:1060px){nav{overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%}nav button{flex:0 0 auto}}
+@media(max-width:900px){.stars li{flex-basis:calc((100% - 30px)/4)}.all{columns:2}}
+@media(max-width:680px){
+ nav{overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}nav button{flex:0 0 auto;min-width:74px;align-items:center;max-width:104px}
+ .pan{padding:14px;border-radius:22px;gap:12px}.pan .search{flex-basis:100%;max-width:none}.pan .cats{gap:7px 6px}.pan .cats .chip{padding-inline:12px;font-size:14.5px}.pan .row+.row{padding-top:12px}
+ .pan .gs{display:grid;grid-template-columns:repeat(4,1fr)}.pan .gs>b{grid-column:1/-1}.pan .gs .chip.g,.pan .gs .chip{justify-content:center;padding-inline:4px;min-height:46px;border-radius:14px}.pan .gs select{grid-column:1/-1}.pan .gs.treasure{grid-template-columns:repeat(6,1fr)}.pan .gs.treasure .chip{grid-column:span 2}.pan .gs.treasure select{grid-column:span 3;min-width:0}.pan .gs.treasure select:last-child{grid-column:1/-1}.pan .gs.material{grid-template-columns:repeat(3,1fr)}.pan .gs .chip.ex{gap:3px;font-size:14px}.pan .gs .chip.ex img{width:26px;height:26px}.pan .chip.g i{display:none}
+ .duo{grid-template-columns:minmax(0,1fr)}.dh{gap:14px;padding:16px 62px 16px 16px}.dh .tr{width:84px}.dh .pc,.dh .pc .mc{width:84px;height:84px}.dh .pc>img:first-child{max-width:70px;max-height:70px}.dh h2{font-size:19px}.dh .lns{margin-right:-48px;gap:5px}.dh .lns span{padding-inline:9px;font-size:13px}.db{padding-inline:14px}
+ .ing>div{gap:3px;padding-inline:8px}.ing>div>i{font-size:16px}.ing button{overflow-wrap:anywhere}
+ .stars{gap:8px}.stars li{flex:0 0 100%;flex-direction:row;padding:8px 14px;gap:10px}.sn{width:74px;font-size:16px}.stars .re{flex-direction:row;gap:12px;min-width:0}.stars .rw{width:44px;height:44px}.stars .rn{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;text-align:left}.stars .rn>span{display:block;min-height:0;font-size:14.5px}.stars .rn b{font-size:14.5px}
+ .all{columns:1}.twr .re{width:150px;gap:8px}.tot div:first-child b{font-size:24px}
+}
+@media(max-width:350px){.pan .gs .chip.ex img{display:none}.stars li{min-height:78px}.twr li{min-height:80px}}
 </style>
 <link rel="stylesheet" href="assets/gacha.css?v=8a041fa0">
 </head>
@@ -136,47 +191,66 @@ nav{flex:1 0 100%;order:2}h1{flex:1}
 <header><div class="bar">
  <h1 id="h1">คุกกี้รันคลาสสิค</h1>
  <nav role="tablist" aria-label="หัวข้อ" id="nav"></nav>
- <div class="search"><input id="q" type="search" autocomplete="off" aria-label="ค้นหาทุกหัวข้อ" placeholder="ค้นหาชื่อหรือความสามารถ"></div>
+ <div class="search" id="hs" hidden><input id="q" class="qs" type="search" autocomplete="off" aria-label="ค้นหาทุกหัวข้อ" placeholder="ค้นหาชื่อหรือความสามารถ"></div>
 </div></header>
 <div class="tools" id="tools"></div>
 <main id="main" role="tabpanel"></main>
 <footer class="fan">เว็บนี้จัดทำโดยแฟนเกม ไม่ได้เป็นเว็บทางการและไม่เกี่ยวข้องกับ Devsisters ภาพ ชื่อ และข้อความจากเกมเป็นลิขสิทธิ์ของ Devsisters</footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
-<script src="assets/data.js?v=0cacbcb6"></script>
-<script src="assets/custom.js?v=dc5607de"></script>
-<script src="assets/merge.js?v=fbdafb7c"></script>
+<script src="assets/data.js?v=1786dc5f"></script>
+<script src="assets/custom.js?v=053da4f0"></script>
+<script src="assets/merge.js?v=ab48dde7"></script>
 <script>
 mergeCustom(DB,window.CUSTOM);
+/* ช่องค้นหารวมบนแถบหัวเว็บ: ปิดไว้ เปลี่ยนเป็น true เพื่อนำกลับมาใช้ (ทำงานร่วมกับช่องค้นหาในแผ่นตัวกรอง) */
+const HEAD_SEARCH=false;document.getElementById('hs').hidden=!HEAD_SEARCH;
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* กันคำในเกมถูกตัดกลางคำตอนขึ้นบรรทัดใหม่ */
-const th=s=>esc(s).replace(/เยลลี่|คุกกี้|ปลดปล่อย|น้ำทิพย์|เพ็ท|ซัมม่อน|โพชั่น|สไลด์|บูสเตอร์/g,'<span class="nb">$&</span>');
+const th=s=>esc(s).replace(/เยลลี่|คุกกี้|ปลดปล่อย|น้ำทิพย์|เพ็ท|ซัมม่อน|โพชั่น|สไลด์|สเต็ป|บูสเตอร์/g,'<span class="nb">$&</span>');
 const url=p=>p.split('/').map(encodeURIComponent).join('/');
 const by=a=>Object.fromEntries(a.map(x=>[x.id,x]));
 document.getElementById('h1').textContent=DB.site.title;document.title='คลังข้อมูล'+DB.site.title;
 const C=by(DB.cookies),P=by(DB.pets),T=by(DB.treasures);
-const GR=['E','L','SS','S','A','B','C'], GO=['L','SS','S','A','B','C','E','U'];
+const GR=['C','B','A','S','SS','L','E'], GO=['L','SS','S','A','B','C','E','U'];
 const gi=g=>`<img class="gr" src="cookie%20%26%20grade/Grade/shop_label_${g.toLowerCase()}.png" alt="ระดับ ${g}">`;
 const mi=g=>`<img class="gr m" src="ingredient/grade/material_txt_${g.toLowerCase()}.png" alt="ระดับ ${g}">`;
-const SRC={cookie:'คุกกี้',pet:'เพ็ท',chest:'หีบสมบัติ',event:'กิจกรรมและรางวัล',squirrel:'ร้านกระรอก',medal:'น้ำยา EXP'};
-const TABS=[['cookie','คุกกี้',DB.cookies,url('cookie & grade/cookie sprite/C/ch01_shop.png')],['pet','เพ็ท',DB.pets,url('pet & grade/cookie sprite/C/pet01_shop.png')],['treasure','สมบัติ',DB.treasures,url('treasure/cookie/tr_ch01.png')],['material','วัตถุดิบ',DB.materials,url('ingredient/mt_00_1_01.png')],['boost','บูสเตอร์',DB.boosters,url('booster/potion/upgrade01_30_shop.png')],['ach','<span class="nb">ฉายา/</span><wbr><span class="nb">ความสำเร็จ</span>',DB.achievements,url('achievement/reward_icon_achievement_partyrun.png')],['gacha','กาชาทิพย์',null,url('treasure/treasure chest/tr_ga094.png')]];
+const SRC={cookie:'คุกกี้',pet:'เพ็ท',chest:'หีบสมบัติ',episode:'จาก Episode',event:'กิจกรรมและรางวัล',squirrel:'ร้านกระรอก',medal:'น้ำยา EXP'};
+const TABS=[['cookie','คุกกี้',DB.cookies,url('cookie & grade/cookie sprite/C/ch01_shop.png')],['pet','เพ็ท',DB.pets,url('pet & grade/cookie sprite/C/pet01_shop.png')],['treasure','สมบัติ',DB.treasures,url('treasure/cookie/tr_ch01.png')],['material','วัตถุดิบ',DB.materials,url('ingredient/mt_00_1_01.png')],['boost','บูสเตอร์',DB.boosters,url('booster/potion/upgrade01_30_shop.png')],['ach','<span class="nb">ฉายา/</span><wbr><span class="nb">ความสำเร็จ</span>',DB.achievements,url('achievement/reward_icon_achievement_partyrun.png')],['tower','<span class="nb">หอคอย</span><wbr><span class="nb">คลื่นน้ำแข็ง</span>',DB.towers,url('achievement/bc_main_se2_map_icedoor_100_lock.png')],['gacha','กาชาทิพย์',null,url('treasure/treasure chest/tr_ga094.png')]];
 const tn=t=>t[1].replace(/<[^>]+>/g,'');
 const AV=[['title','ฉายาปาร์ตี้รัน'],['ep','ความสำเร็จ Episode'],['all','ความสำเร็จรวม']];
 const BV=[['hp','พลังชีวิต'],['jelly','เยลลี่'],['bonus','โบนัสไทม์'],['play','บูสเตอร์ในเกม']];
 /* หัวข้อที่มีหมวดย่อย: [ตัวแปรใน st, รายการหมวด] */
 const VW={ach:['av',AV],boost:['bv',BV]};
-const AK={play:[['main','บูสเตอร์'],['rand','ผลจากบูสเตอร์สุ่ม']],ep:[['one','ในเกมเดียว'],['sum','สะสม'],['tower','หอคอยคลื่นน้ำแข็ง'],['unlock','เงื่อนไขปลดล็อก EP']]};
+const AK={play:[['main','บูสเตอร์'],['rand','ผลจากบูสเตอร์สุ่ม']],ep:[['one','ในเกมเดียว'],['sum','สะสม'],['unlock','เงื่อนไขปลดล็อก EP']]};
+const LN=Object.fromEntries(DB.lines),EPN=e=>e=='0'?'ทุก Episode':e[0]=='s'?'EP พิเศษ '+e.slice(1):'EP '+e;
+/* หอคอย: ชนิดชั้น [ชื่อ, รูปประตู] ตาม guide frozen wave.txt / รูปของรางวัลดูจากคำขึ้นต้น */
+const TV={n:['ชั้นปกติ',url('achievement/bc_main_se2_map_icedoor1_lock.png')],y:['ชั้นที่ใช้พลังได้',url('achievement/bc_main_se2_map_icedoor2_lock.png')],r:['ชั้นบอส',url('achievement/bc_main_se2_map_icedoor_boss_lock.png')],t:['ชั้น 100',url('achievement/bc_main_se2_map_icedoor_100_lock.png')]};
+const TP={m:'แม่เหล็ก',c:'พลังคุกกี้',p:'พลังเพ็ท'};
+const COIN=url('item/reward_icon_coin.png');
+// ค่าที่ 3 ปรับภาพให้เห็นใหญ่เท่ากันและอยู่กลางกรอบ เพราะไฟล์แต่ละภาพมีขอบว่างไม่เท่ากัน
+const RW=[['เหรียญ',url('item/reward_icon_coin_small.png'),'scale(1.31) translate(-4.7%,-2.0%)'],['คริสตัล',url('item/reward_icon_crystal.png'),'scale(1.59) translate(0.0%,-4.3%)'],['กุญแจ',url('item/reward_icon_key_small.png'),'scale(1.44) translate(-2.0%,0.8%)'],['ผงเวทมนตร์',url('item/reward_icon_spell_small.png'),'scale(1.15) translate(-1.2%,-2.3%)'],['หัวใจ',url('item/reward_icon_heart_medium.png'),'scale(1.20) translate(0.0%,-0.8%)'],['แต้มของขวัญ',url('item/reward_icon_smallN.png'),'scale(1.29) translate(0.4%,-2.0%)'],['ตั๋วสุ่มสมบัติระดับสูงสุด',url('item/invite_gift_trTicketSS.png'),'scale(1.19) translate(0.0%,0.7%)'],['ตั๋วการันตีสมบัติระดับ S',url('item/reward_icon_treasure_set_small.png'),'scale(1.24) translate(-0.8%,-0.4%)'],['แป้งนำโชคสีน้ำตาล',url('item/reward_icon_dough01.png'),'scale(1.29) translate(-0.4%,0.0%)'],['แป้งนำโชคสีเงิน',url('item/reward_icon_dough02.png'),'scale(1.29) translate(-0.4%,0.0%)'],['แป้งนำโชคสีทอง',url('item/reward_icon_dough03.png'),'scale(1.29) translate(-0.4%,0.0%)'],['แป้งนำโชคสีรุ้ง',url('item/reward_icon_dough04.png'),'scale(1.29) translate(-0.4%,0.0%)'],['เซ็ตบูสเตอร์',url('item/event_boostSet.png'),'scale(1.16) translate(2.5%,-2.5%)'],['',url('item/reward_icon_treasure_set_small.png'),'scale(1.24) translate(-0.8%,-0.4%)']];
+const RT=r=>{const m=r.match(/^(.*?) ([\d,]+( \S+)?)$/);return r.startsWith('tr:')?[RN(r),'1 ชิ้น']:r.startsWith('pet:')?[RN(r),'1 ตัว']:m?[m[1],m[2]]:[r,'']};
+const RN=r=>r.startsWith('tr:')?T[r.slice(3)]?.n||'สมบัติ':r.startsWith('pet:')?'เพ็ท'+(P[r.slice(4)]?.n||''):r;
+const rwKey=r=>/^(tr|pet):/.test(r)?r:r.replace(/ [\d,]+( \S+)?$/,'');
+const RC=r=>r.startsWith('tr:')?T[r.slice(3)]&&`data-tr="${r.slice(3)}"`:r.startsWith('pet:')?P[r.slice(4)]&&`data-cp="${r}"`:'';
+const RP=r=>{const t=r.startsWith('tr:')&&T[r.slice(3)],p=r.startsWith('pet:')&&P[r.slice(4)],w=!t&&!p&&RW.find(x=>r.startsWith(x[0]));return `<span class="rw">${t?frame(t):`<img loading="lazy" src="${p?url(p.i):w[1]}" alt=""${w?` style="transform:${w[2]}"`:p?' style="transform:scale(1.7)"':''}>`}</span>`};
+const rew=r=>{const [n,q]=RT(r),h=`${RP(r)}<span class="rn"><span>${esc(n)}</span><b>${esc(q)}</b></span>`;return RC(r)?`<button class="re" ${RC(r)}>${h}</button>`:`<span class="re">${h}</span>`};
 const AI={party:['partyrun.png','ปาร์ตี้รัน'],once:['once.png','ครั้งเดียว'],stack:['Stack.png.png','สะสม']};
 /* ดัชนีค้นหา: ชื่อ ความสามารถ เนื้อเรื่อง คอมโบ */
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
-for(const x of DB.cookies)x.q=norm([x.n,x.en,x.ab,x.st,x.sk,x.pw,x.un,...x.bo.flatMap(b=>[P[b[0]]?.n,b[1]]),T[x.tr]?.n].join('|'));
-for(const x of DB.pets)x.q=norm([x.n,x.ab,x.st,x.sk,x.sm,...x.bo.flatMap(b=>[C[b[0]]?.n,b[1]]),T[x.tr]?.n].join('|'));
+for(const x of DB.cookies)x.q=norm([x.n,x.en,x.ab,x.st,x.sk,x.pw,x.un,...x.ln.map(k=>LN[k]),...x.bo.flatMap(b=>[P[b[0]]?.n,b[1]]),T[x.tr]?.n].join('|'));
+for(const x of DB.pets)x.q=norm([x.n,x.ab,x.st,x.sk,x.sm,x.ht,...x.ln.map(k=>LN[k]),...x.bo.flatMap(b=>[C[b[0]]?.n,b[1]]),T[x.tr]?.n].join('|'));
 for(const x of DB.treasures)x.q=norm([x.n,x.bn,...x.e,...(x.be||[]),x.h,x.d].join('|'));
 for(const x of DB.materials)x.q=norm(x.n+'|'+x.d);
+for(const x of DB.towers)x.q=norm([x.n,...x.m,...x.r.map(RN),TV[x.v][0]].join('|'));
 for(const x of DB.boosters)x.q=norm([x.n,x.l?'Lv.'+x.l:'',x.e,x.d].join('|'));
 for(const x of DB.achievements)x.q=norm([x.n,x.p?.replace('{}',''),...(x.u||[]).map(u=>x.p.replace('{}',u)),...(x.m||[])].join('|'));
 
-const st={tab:'cookie',q:'',g:{},cat:'',src:'',type:'',ord:'grade',ep:'',av:'title',bv:'hp',ak:'',gv:'gacha'};
-const hit=x=>st.q.split(/\s+/).every(w=>x.q.includes(norm(w)));
+const st={tab:'cookie',q:'',g:{},cat:'',src:'',type:'',ord:'grade',ep:'',av:'title',bv:'hp',ak:'',gv:'gacha',ln:{},so:'',tv:'',tf:'',rw:''};
+const hit=x=>st.q.split(/\s+/).every(w=>x.q.includes(w=norm(w))||x.q.includes(w.replace('ซัมม่อน','ขี่สัตว์')));
+const setQ=v=>{st.q=v;document.querySelectorAll('.qs').forEach(e=>e.value=v)};
+/* วัตถุดิบ -> สมบัติวิวัฒนาการที่ใช้ */
+const MT=by(DB.materials),USE={};for(const t of DB.treasures)for(const m of t.m||[])(USE[m]??=[]).push(t);
 const chip=(k,v,l,on,cls='')=>`<button class="chip ${cls}" data-k="${k}" data-v="${v}" aria-pressed="${!!on}">${l}</button>`;
 
 /* ระดับที่ใช้กับสมบัติ: SS, E และ L แสดงด้วยกรอบ S */
@@ -189,8 +263,10 @@ function frame(t){
   return `<span class="tr"><img loading="lazy" src="${f+fr}.png" alt="">${t.i?`<img loading="lazy" src="${url(t.i)}" alt="">`:'<span class="no">ไม่มี<br>รูป</span>'}${tag?`<img loading="lazy" src="${f+tag}.png" alt="">`:''}</span>`;
 }
 const trTile=id=>T[id]?`<button class="tile" data-tr="${id}" title="${esc(T[id].n)}" aria-label="สมบัติ ${esc(T[id].n)}">${frame(T[id])}</button>`:'';
-const goTile=(tab,x)=>x?`<button class="tile" data-go="${tab}:${x.id}" title="${esc(x.n)}" aria-label="${esc(x.n)}"><img loading="lazy" src="${url(x.i)}" alt=""></button>`:'';
+const goTile=(tab,x)=>x?`<button class="tile" data-cp="${tab}:${x.id}" title="${esc(x.n)}" aria-label="${esc(x.n)}"><img loading="lazy" src="${url(x.i)}" alt=""></button>`:'';
 
+const lines=x=>{const a=(l,c='')=>`<span${c}>${l}</span>`;return `<div class="lns" aria-label="สายการวิ่ง">${x.ln.length>1?a('ทักษะผสม',' class="mx"'):''}${x.ln.map(k=>a(LN[k])).join('')}</div>`};
+const hatch=x=>(/^ฟัก/.test(x.ht)?'สามารถสุ่มได้จากการฟักไข่ระดับ':'เงื่อนไขการได้รับ')+' : '+esc(x.ht||'ไม่มีข้อมูล');
 function card(x,kind){
   const ck=kind=='cookie', part=ck?P:C, bo=x.bo.filter(b=>part[b[0]]);
   const same=new Set(bo.map(b=>b[1])).size<2;
@@ -201,11 +277,11 @@ function card(x,kind){
    <div class="pill"><span>${ck?`<img src="assets/hp.png" alt="พลังชีวิต"><em>${x.hp??'ไม่มีข้อมูล'}</em>`:`<em>${esc(x.sm||'ทำงานตลอดเวลา')}</em>`}</span></div></div>
   <div class="right"><div class="mid"><div class="txt">
     <div class="seg"><button data-s="ab" aria-pressed="true">ความสามารถ</button><button data-s="st" aria-pressed="false">เนื้อเรื่อง</button></div>
-    <p>${th(x.ab)}</p></div>
+    <p>${th(x.ab)}</p>${lines(x)}</div>
    <div class="side"><div class="tiles${bo.length>1?' many':''}">${bo.map(b=>goTile(ck?'pet':'cookie',part[b[0]])).join('')}${trTile(x.tr)}</div>
     <div class="cap">${bo.length?(ck?'เพ็ทและสมบัติประจำตัว':'คุกกี้และสมบัติประจำตัว'):'สมบัติประจำตัว'}</div>
     <div class="combo"><div>${combo}</div><span>คอมโบโบนัส</span></div></div></div>
-   <div class="foot">${ck?`<div>เงื่อนไขการปลดล็อก : ${esc(x.un)}</div>${x.pw?`<div>Power+ : ${esc(x.pw)}</div>`:''}`:`<div>การเสก : ${esc(x.sk)}</div>`}</div></div></article>`;
+   <div class="foot">${ck?`<div>เงื่อนไขการปลดล็อก : ${esc(x.un)}</div>${x.pw?`<div>Power+ : ${esc(x.pw)}</div>`:''}`:`<div>${hatch(x)}</div>`}</div></div></article>`;
 }
 
 /* ฉายา / ความสำเร็จ */
@@ -244,6 +320,14 @@ function list(tab){
 function filtered(){
   let a=list(st.tab),g=st.g[st.tab];
   if(g)a=a.filter(x=>x.g==g);
+  if(st.tab=='cookie'||st.tab=='pet'){
+    const l=st.ln[st.tab];if(l)a=a.filter(x=>l=='mix'?x.ln.length>1:x.ln.includes(l));
+    const o=(p,q)=>GR.indexOf(p.g)-GR.indexOf(q.g);
+    if(st.so=='up')a=[...a].sort(o);if(st.so=='down')a=[...a].sort((p,q)=>o(q,p));
+    if(st.so=='name')a=[...a].sort((p,q)=>p.n.localeCompare(q.n,'th'));
+    if(st.so=='hp'&&st.tab=='cookie')a=[...a].sort((p,q)=>(q.hp||0)-(p.hp||0));
+  }
+  if(st.tab=='tower')a=a.filter(x=>(!st.tv||x.v==st.tv)&&(!st.tf||Math.ceil(x.f/20)==st.tf)&&(!st.rw||x.r.some(r=>(st.rw=='tr'?/^tr:15/.test(r):st.rw=='exp'?/^tr:17/.test(r):rwKey(r)==st.rw))));
   if(st.tab=='treasure'){
     if(st.cat)a=a.filter(x=>x.c.includes(st.cat));
     if(st.src)a=a.filter(x=>x.s==st.src);
@@ -258,28 +342,51 @@ function filtered(){
 }
 function tools(){
   if(st.tab=='gacha'){$('#tools').innerHTML=gTools();return}
-  const t=st.tab,g=st.g[t]||'',set=new Set((t=='treasure'?['S','A','B','C']:TABS.find(x=>x[0]==t)[2].map(x=>x.g)));
-  let h='';
+  const t=st.tab,g=st.g[t]||'',list=TABS.find(x=>x[0]==t)[2];
+  const o=(v,l,c)=>`<option value="${v}"${v==c?' selected':''}>${l}</option>`;
+  const top=(x='')=>`<div class="sr"><div class="search"><input class="qs" type="search" autocomplete="off" aria-label="ค้นหา" placeholder="${{cookie:'ค้นหาคุกกี้จากชื่อหรือความสามารถ',pet:'ค้นหาเพ็ทจากชื่อหรือความสามารถ',treasure:'ค้นหาสมบัติจากชื่อหรือความสามารถ',material:'ค้นหาวัตถุดิบ',tower:'ค้นหาชั้น ภารกิจ หรือรางวัล'}[t]||'ค้นหาชื่อหรือเงื่อนไข'}" value="${esc(st.q)}"></div>${x}<p class="count" role="status" id="cnt"></p></div>`;
+  const pan=h=>$('#tools').innerHTML=`<div class="pan">${h}</div>`;
   if(VW[t]){
     const [vk,vs]=VW[t],cur=st[vk];
-    h=`<div class="row"><div class="seg av">${vs.map(v=>`<button data-k="${vk}" data-v="${v[0]}" aria-pressed="${cur==v[0]}">${v[1]} <small></small></button>`).join('')}</div></div>`;
-    if(AK[cur])h+=`<div class="row cats"><b>ประเภท</b>${chip('ak','','ทั้งหมด',!st.ak)}${AK[cur].map(k=>chip('ak',k[0],k[1],st.ak==k[0])).join('')}</div>`;
-    $('#tools').innerHTML=h+'<p class="count" role="status" id="cnt"></p>';return;
+    return pan(top()+`<div class="row"><div class="seg av">${vs.map(v=>`<button data-k="${vk}" data-v="${v[0]}" aria-pressed="${cur==v[0]}">${v[1]} <small></small></button>`).join('')}</div></div>`
+      +(AK[cur]?`<div class="row cats"><b>ประเภท</b>${chip('ak','','ทั้งหมด',!st.ak)}${AK[cur].map(k=>chip('ak',k[0],k[1],st.ak==k[0])).join('')}</div>`:''));
   }
-  if(t=='treasure')h+=`<div class="row cats"><b>ความสามารถ</b>${chip('cat','','ทั้งหมด',!st.cat)}${DB.cats.map(c=>chip('cat',c[0],c[1],st.cat==c[0])).join('')}</div>`;
-  if(t=='material')h+=`<div class="row cats"><b>แหล่งที่พบ</b>${chip('ep','','ทั้งหมด',!st.ep)}${[...new Set(DB.materials.map(m=>m.ep))].map(e=>chip('ep',e,e=='0'?'ทุก Episode':e[0]=='s'?'EP พิเศษ '+e.slice(1):'EP '+e,st.ep==e)).join('')}</div>`;
-  h+=`<div class="row"><b>ระดับ</b>${chip('g','','ทั้งหมด',!g)}${GR.filter(x=>set.has(x)).map(x=>chip('g',x,(t=='material'?mi:gi)(x),g==x,'g')).join('')}`;
-  if(t=='treasure'){
-    const o=(v,l,c)=>`<option value="${v}"${v==c?' selected':''}>${l}</option>`;
-    h+=`<select data-k="type" aria-label="ชนิดสมบัติ">${o('','ทุกชนิด',st.type)+o('n','สมบัติปกติ',st.type)+o('e','วิวัฒนาการ',st.type)+o('u','ใช้แล้วหมดไป',st.type)}</select>
+  if(t=='tower'){
+    const ks=[...new Set(list.flatMap(x=>x.r).map(rwKey))].filter(k=>!/:/.test(k));
+    return pan(top(`<select data-k="rw" aria-label="รางวัล">${o('','รางวัลทุกชนิด',st.rw)+ks.map(k=>o(k,k,st.rw)).join('')+o('exp','น้ำยาเพิ่ม EXP',st.rw)+o('tr','สมบัติประจำ Episode',st.rw)}</select>`)
+      +`<div class="row cats"><b>ช่วงชั้น</b>${chip('tf','','ทุกชั้น',!st.tf)}${[1,2,3,4,5].map(n=>chip('tf',n,`${n*20-19}–${n*20}`,st.tf==n)).join('')}</div>`
+      +`<div class="row cats"><b>ชนิดชั้น</b>${chip('tv','','ทั้งหมด',!st.tv)}${Object.entries(TV).map(([k,v])=>chip('tv',k,`<img src="${v[1]}" alt="">${v[0]}`,st.tv==k,'dr')).join('')}</div>`);
+  }
+  const set=new Set(t=='treasure'?['S','A','B','C']:list.map(x=>x.g)),ck=t=='cookie'||t=='pet';
+  let h=top(ck?`<select data-k="so" aria-label="จัดเรียง">${o('','จัดตามลำดับในเกม',st.so)+o('up','จัดตามระดับ C ถึง E',st.so)+o('down','จัดตามระดับ E ถึง C',st.so)+(t=='cookie'?o('hp','จัดตามพลังชีวิตมากไปน้อย',st.so):'')+o('name','จัดตามชื่อ',st.so)}</select>`:'');
+  h+=`<div class="row gs ${t}"><b>ระดับ</b>${chip('g','',ck?'ทุกระดับ':'ทั้งหมด',!g)}${GR.filter(x=>set.has(x)).map(x=>chip('g',x,(ck?'<i>ระดับ</i>':'')+(t=='material'?mi:gi)(x),g==x,'g')).join('')}`;
+  if(t=='treasure')h+=`${chip('g','U',`<img src="${url('treasure/exp potion/tr_medal_04.png')}" alt="">น้ำยา EXP`,g=='U','g ex')}<select data-k="type" aria-label="ชนิดสมบัติ">${o('','ทุกชนิด',st.type)+o('n','สมบัติปกติ',st.type)+o('e','วิวัฒนาการ',st.type)+o('u','ใช้แล้วหมดไป',st.type)}</select>
     <select data-k="src" aria-label="ที่มา">${o('','ทุกที่มา',st.src)+Object.entries(SRC).map(s=>o(s[0],s[1],st.src)).join('')}</select>
     <select data-k="ord" aria-label="จัดเรียง">${o('grade','เรียงตามอันดับ',st.ord)+o('evo','เรียงวิวัฒนาการก่อน',st.ord)+o('id','เรียงตามรหัสในเกม',st.ord)+o('name','เรียงตามชื่อ',st.ord)}</select>`;
-  }
-  $('#tools').innerHTML=h+'</div><p class="count" role="status" id="cnt"></p>';
+  h+='</div>';
+  if(ck){const l=st.ln[t]||'';h+=`<div class="row cats"><b>สายการวิ่ง</b>${chip('ln','','ทั้งหมด',!l)}${chip('ln','mix','ทักษะผสม',l=='mix')}${DB.lines.filter(c=>list.some(x=>x.ln.includes(c[0]))).map(c=>chip('ln',c[0],c[1],l==c[0])).join('')}</div>`}
+  if(t=='treasure')h+=`<div class="row cats"><b>ความสามารถ</b>${chip('cat','','ทั้งหมด',!st.cat)}${DB.cats.map(c=>chip('cat',c[0],c[1],st.cat==c[0])).join('')}</div>`;
+  if(t=='material')h+=`<div class="row cats"><b>แหล่งที่พบ</b>${chip('ep','','ทั้งหมด',!st.ep)}${[...new Set(list.map(m=>m.ep))].map(e=>chip('ep',e,EPN(e),st.ep==e)).join('')}</div>`;
+  pan(h);
 }
 function nav(){
-  $('#nav').innerHTML=TABS.map(([k,l,,i])=>`<button role="tab" data-tab="${k}" aria-selected="${st.tab==k}"><img src="${i}" alt=""><span>${l}</span> ${k=='gacha'?'':`<small>${list(k).length}</small>`}</button>`).join('');
+  $('#nav').innerHTML=TABS.map(([k,l,,i])=>`<button role="tab" data-tab="${k}" aria-selected="${st.tab==k}"><img src="${i}" alt=""><span>${l}</span> ${k=='gacha'||!st.q?'':`<small>${list(k).length}</small>`}</button>`).join('');
+  const n=$('#nav'),b=n.querySelector('[aria-selected=true]');if(b&&n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2;
 }
+const cm=n=>n.toLocaleString('en');
+/* ค่าอัปเกรดรวมของแต่ละหมวด */
+const UPC=v=>DB.boosters.filter(x=>x.v==v).reduce((s,x)=>s+(x.c||0),0);
+function boostTop(){
+  const v=st.bv;if(v=='play'||!UPC(v))return'';const mx=k=>Math.max(...DB.boosters.filter(x=>x.v==k).map(x=>x.l)),bx=(l,n)=>`<div><span>${l}</span><b><img src="${COIN}" alt="เหรียญ">${cm(n)}</b></div>`,vs=BV.filter(b=>b[0]!='play');
+  return `<section class="tot" aria-label="ค่าอัปเกรดทั้งหมด">${bx(`ค่าอัปเกรด${BV.find(b=>b[0]==v)[1]}ทั้งหมด Lv.1 ถึง Lv.${mx(v)}`,UPC(v))}${vs.filter(b=>b[0]!=v).map(b=>bx(`${b[1]} ถึง Lv.${mx(b[0])}`,UPC(b[0]))).join('')}${bx('รวมทั้ง 3 อย่าง',vs.reduce((s,b)=>s+UPC(b[0]),0))}</section>`;
+}
+function towerTop(){
+  const sum={};for(const x of DB.towers)for(const r of x.r){const k=rwKey(r),m=r.match(/ ([\d,]+)( \S+)?$/);sum[k]??=[r,0,m?.[2]||''];sum[k][1]+=m&&!/:/.test(r)?+m[1].replace(/,/g,''):1}
+  return `<section class="pn"><h2>รางวัลสะสมดาวน้ำแข็ง</h2><p class="sub">ทำภารกิจสำเร็จ 1 ข้อได้ดาวน้ำแข็ง 1 อัน รวมทั้งหมด ${DB.towers.reduce((s,x)=>s+x.m.length,0)} อัน</p>
+  <ol class="stars">${DB.stars.map(([n,r])=>`<li><b class="sn">${n} ดาว</b>${rew(r)}</li>`).join('')}</ol></section>
+  <details class="pn rt"><summary>รางวัลรวมจากภารกิจทุกชั้น</summary><ul class="all">${Object.entries(sum).sort((a,b)=>/:/.test(a[0])-/:/.test(b[0])).map(([k,[r,n,u]])=>`<li>${RP(r)}<span>${esc(/:/.test(k)?RN(k):k)}</span><b>${cm(n)}${u||(/:/.test(k)?' ชิ้น':'')}</b></li>`).join('')}</ul></details>`;
+}
+const floor=x=>`<article class="${x.v}" id="tower-${x.id}"><header><img loading="lazy" src="${TV[x.v][1]}" alt="${TV[x.v][0]}"><div><h3>${esc(x.n)}</h3><p>${x.o?'ใช้ได้: '+[...x.o].map(k=>TP[k]).join(', '):'ใช้พลังแม่เหล็ก คุกกี้ และเพ็ทไม่ได้'}</p></div></header><ol>${x.m.map((m,i)=>`<li><span>${th(m)}</span>${x.r[i]?rew(x.r[i]):''}</li>`).join('')}</ol></article>`;
 function body(){
   const a=filtered(),t=st.tab,m=$('#main');io.disconnect();live.clear();
   if(t=='gacha')return gBody();
@@ -291,14 +398,15 @@ function body(){
   if(t=='cookie'||t=='pet')m.innerHTML=a.map(x=>card(x,t)).join('');
   else if(t=='treasure')m.innerHTML=`<div class="grid">${a.map(x=>`<button class="it" data-tr="${x.id}" title="${esc(x.e.join('\n'))}">${frame(x)}<span>${esc(x.n)}</span></button>`).join('')}</div>`;
   else if(t=='ach')m.innerHTML=`<div class="ach">${a.map(ach).join('')}</div>`+(st.av=='ep'?'<p class="src">ไฟล์เกมไม่ได้ระบุว่าแต่ละ Episode ใช้เป้าหมายใดบ้าง จึงแสดงเป้าหมายทั้งหมดที่มีในเกม</p>':'');
-  else if(t=='boost')m.innerHTML=`<div class="mat bst">${a.map(x=>`<article>${x.i?`<div class="ic"><img loading="lazy" src="${url(x.i)}" alt=""></div>`:''}<div><h3>${esc(x.n)}${x.l?` <span class="nb">Lv.${x.l}</span>`:''}</h3>${x.e?`<p class="e">${th(x.e)}</p>`:''}<p>${th(x.d)}</p></div></article>`).join('')}</div>`+(st.bv=='play'?'<p class="src">โฟลเดอร์ booster ไม่มีไอคอนของบูสเตอร์กลุ่มนี้ จึงแสดงเป็นข้อความ</p>':'');
-  else m.innerHTML=`<div class="mat">${a.map(x=>`<article><div class="ic"><img loading="lazy" src="${url(x.i)}" alt="">${mi(x.g)}</div><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p></div></article>`).join('')}</div>`;
+  else if(t=='tower')m.innerHTML=towerTop()+`<div class="twr">${a.map(floor).join('')}</div><p class="src" style="margin-top:18px">ตั้งแต่ชั้นที่ 51 เป็นต้นไป มิสไซล์เยลลี่โค่ทุกรูปแบบจะถูกแช่แข็ง<br>รางวัลและพลังที่ใช้ได้อ้างอิงจากตารางแปลไทยของ <a href="https://www.facebook.com/CooKies.Castle.TH" target="_blank" rel="noopener">CooKies Castle TH</a> ภารกิจใช้ข้อความในเกม รางวัลสะสมดาวอ้างอิงจาก <a href="https://cookierun.wiki" target="_blank" rel="noopener">cookierun.wiki</a></p>`;
+  else if(t=='boost')m.innerHTML=boostTop()+`<div class="mat bst">${a.map(x=>`<article>${x.i?`<div class="ic"><img loading="lazy" src="${url(x.i)}" alt=""></div>`:''}<div><h3>${esc(x.n)}${x.l?` <span class="nb">Lv.${x.l}</span>`:''}</h3>${x.e?`<p class="e">${th(x.e)}</p>`:''}<p>${th(x.d)}</p>${x.c==null?'':x.c?`<p class="cst"><img src="${COIN}" alt="เหรียญ">ค่าอัปเกรด ${cm(x.c)}</p>`:'<p class="cst">เลเวลเริ่มต้น</p>'}</div></article>`).join('')}</div>`+(st.bv=='play'?(a.some(x=>!x.i)?'<p class="src">ผลจากบูสเตอร์สุ่มไม่มีไอคอนในไฟล์เกม จึงแสดงเป็นข้อความ</p>':''):'<p class="src">ราคาอัปเกรดอ้างอิงจาก <a href="https://en.namu.wiki/w/%EC%BF%A0%ED%82%A4%EB%9F%B0/%EA%B2%8C%EC%9E%84%20%EC%9A%94%EC%86%8C#s-4" target="_blank" rel="noopener">namu.wiki</a></p>');
+  else m.innerHTML=`<div class="mat">${a.map(x=>`<article><div class="ic"><img loading="lazy" src="${url(x.i)}" alt="">${mi(x.g)}</div><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${USE[x.id]?`<button class="us" data-mat="${x.id}">ใช้วิวัฒนาการสมบัติ ${USE[x.id].length} ชิ้น</button>`:''}</div></article>`).join('')}</div>`;
   if(t=='cookie')m.insertAdjacentHTML('beforeend','<p class="src">ค่าพลังชีวิตเป็นค่าที่เลเวล 8 อ้างอิงจาก <a href="https://cookierun.wiki" target="_blank" rel="noopener">cookierun.wiki</a> (ไม่มีในไฟล์เกม) ข้อมูลส่วนอื่นมาจากไฟล์เกม</p>');
   m.querySelectorAll('canvas').forEach(c=>io.observe(c));
 }
 function all(){nav();tools();body()}
 function go(tab,id){
-  if(tab!=st.tab||id){st.tab=tab;if(id){st.q='';$('#q').value='';st.g[tab]=''}}
+  if(tab!=st.tab||id){st.tab=tab;if(id){setQ('');st.g[tab]='';st.ln[tab]='';st.tv=st.tf=st.rw=''}}
   all();history.replaceState(null,'','#'+tab+(id?'/'+id:tab=='gacha'&&st.gv=='crystal'?'/crystal':''));
   const el=id&&document.getElementById(tab+'-'+id);
   if(el){el.scrollIntoView({block:'start'});requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}else scrollTo(0,0);
@@ -310,27 +418,53 @@ function openTr(id){
   const lk=(i,l)=>T[i]?`<button class="lk" data-tr="${i}">${frame(T[i])}<span><small>${l}</small>${esc(T[i].n)}</span></button>`:'';
   const base=t.fr||t.id,owner=t.s=='cookie'?DB.cookies.find(x=>x.tr==base):t.s=='pet'?DB.pets.find(x=>x.tr==base):null;
   d.innerHTML=`<div class="dh">${frame(t)}<div><h2 id="dt">${esc(t.n)}</h2><p>${t.t=='e'?'สมบัติวิวัฒนาการ':SRC[t.s]}</p></div></div><button class="x" data-x aria-label="ปิด">×</button>
-  <div class="db">${ul('ความสามารถ',t.e)}${t.be?ul('เมื่อได้รับพร',t.be,'b'):''}
-  ${t.h?`<p><b style="font-weight:500">วิธีได้รับ</b><br>${esc(t.h)}</p>`:''}${t.d?`<p class="muted" style="font-size:15px">${esc(t.d)}</p>`:''}${t.w?`<p class="muted">${esc(t.w)}</p>`:''}
-  ${lk(t.to,'วิวัฒนาการเป็น')}${lk(t.fr,'วิวัฒนาการมาจาก')}${owner?`<button class="lk" data-go="${t.s}:${owner.id}"><img src="${url(owner.i)}" alt=""><span><small>สมบัติประจำตัวของ</small>${esc(owner.n)}</span></button>`:''}
-  ${t.inf?'<p class="muted">กรอบระดับของสมบัตินี้เป็นการประเมินจากชนิดรางวัล เพราะไฟล์เกมไม่ได้ระบุไว้</p>':''}</div>`;
-  if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('.x').focus({preventScroll:true});
+  <div class="db"><div class="duo">${ul('ความสามารถ',t.e)}${t.be?ul('เมื่อได้รับพร',t.be,'b'):''}</div>${ingr(t)}
+  <div class="duo">${inf('วิธีได้รับ',esc(t.h||''))}${inf('คำอธิบาย',esc(t.d||''))}</div>${t.w?`<p class="muted">${esc(t.w)}</p>`:''}
+  <div class="duo">${lk(t.to,'วิวัฒนาการเป็น')}${lk(t.fr,'วิวัฒนาการมาจาก')}${owner?`<button class="lk" data-cp="${t.s}:${owner.id}"><img src="${url(owner.i)}" alt=""><span><small>สมบัติประจำตัวของ</small>${esc(owner.n)}</span></button>`:''}</div>
+  ${t.inf&&DB.site.inf?'<p class="muted">กรอบระดับของสมบัตินี้เป็นการประเมินจากชนิดรางวัล เพราะไฟล์เกมไม่ได้ระบุไว้</p>':''}</div>`;
+  pop(d);
+}
+const inf=(h,b)=>b?`<section class="inf"><h3>${h}</h3><p>${b}</p></section>`:'';
+const pop=d=>{if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('.x').focus({preventScroll:true})};
+/* กรอบวัตถุดิบ: วงกลม + ระดับ + Episode ที่พบ */
+const mcir=m=>`<span class="mc"><img class="bg" src="ingredient/grade/material_frame_original.png" alt=""><img class="mt" src="${url(m.i)}" alt=""><img class="gt" src="ingredient/grade/material_txt_${m.g.toLowerCase()}.png" alt="ระดับ ${m.g}"><em>${m.ep=='0'?'ALL':m.ep[0]=='s'?'SP'+m.ep.slice(1):'EP'+m.ep}</em></span>`;
+function ingr(t){
+  const b=T[t.fr],a=(t.m||[]).map(i=>MT[i]).filter(Boolean);if(!a.length)return'';
+  return `<section class="inf ing"><h3>วัตถุดิบวิวัฒนาการ</h3><div>${b?`<button data-tr="${b.id}">${frame(b)}<span>${esc(b.n)}</span></button>`:'<span></span>'}${a.map(m=>`<i aria-hidden="true">+</i><button data-mat="${m.id}" title="${esc(m.n)}">${mcir(m)}<span>${esc(m.n)}</span></button>`).join('')}</div></section>`;
+}
+function openMat(id){
+  const m=MT[id],d=$('#dlg');if(!m)return;const u=USE[id]||[];
+  d.innerHTML=`<div class="dh"><div class="pc mc">${mcir(m)}</div><div><h2 id="dt">${esc(m.n)}</h2><p>วัตถุดิบระดับ ${m.g} พบใน${m.ep=='0'?'':' '}${EPN(m.ep)}</p></div></div><button class="x" data-x aria-label="ปิด">×</button>
+  <div class="db">${inf('คำอธิบาย',esc(m.d||''))}${u.length?`<section class="inf"><h3>ใช้วิวัฒนาการเป็นสมบัติ ${u.length} ชิ้น</h3><div class="ug">${u.map(t=>`<button class="it" data-tr="${t.id}">${frame(t)}<span>${esc(t.n)}</span></button>`).join('')}</div></section>`:'<p class="muted">ไม่มีสมบัติที่ใช้วัตถุดิบนี้</p>'}</div>`;pop(d);
+}
+/* ป๊อปอัพคุกกี้และเพ็ท หน้าตาเดียวกับสมบัติ */
+function openCp(kind,id){
+  const ck=kind=='cookie',x=(ck?C:P)[id],d=$('#dlg');if(!x)return;const part=ck?P:C,ef=(h,b,c='')=>b?`<section class="ef ${c}"><h3>${h}</h3><ul style="list-style:none;padding-left:14px"><li>${b}</li></ul></section>`:'';
+  d.innerHTML=`<div class="dh"><div class="pc"><img src="${url(x.i)}" alt="">${gi(x.g)}</div><div><h2 id="dt">${esc(x.n)}</h2><p>${ck?`คุกกี้ พลังชีวิต ${x.hp??'ไม่มีข้อมูล'}`:'เพ็ท '+esc(x.sm||'ทำงานตลอดเวลา')}</p>${lines(x)}</div></div><button class="x" data-x aria-label="ปิด">×</button>
+  <div class="db"><div class="duo">${ef('ความสามารถ',th(x.ab))}${ck?ef('Power+',esc(x.pw),'b'):''}</div>
+  ${ck?inf('เงื่อนไขการปลดล็อก',esc(x.un)):(([h,...b])=>inf(h,b.join(' : ')))(hatch(x).split(' : '))}
+  <div class="duo">${x.bo.filter(b=>part[b[0]]).map(b=>`<button class="lk" data-cp="${ck?'pet':'cookie'}:${b[0]}"><img src="${url(part[b[0]].i)}" alt=""><span><small>คอมโบโบนัสกับ</small>${esc(part[b[0]].n)}<span class="cb">${esc(b[1])}</span></span></button>`).join('')}
+  ${T[x.tr]?`<button class="lk" data-tr="${x.tr}">${frame(T[x.tr])}<span><small>สมบัติประจำตัว</small>${esc(T[x.tr].n)}</span></button>`:''}</div>
+  ${x.st?`<section class="inf"><h3>เนื้อเรื่อง</h3><p class="sty">${esc(x.st)}</p></section>`:''}
+  <button class="btn l" data-go="${kind}:${id}">ดูในหน้า${ck?'คุกกี้':'เพ็ท'}</button></div>`;pop(d);
 }
 document.addEventListener('click',e=>{
   if(e.target.id=='dlg'||e.target.closest('[data-x]'))return $('#dlg').close();
   const b=e.target.closest('button');if(!b)return;const s=b.dataset;
   if(s.tab)go(s.tab);
   else if(s.tr)openTr(s.tr);
+  else if(s.cp)openCp(...s.cp.split(':'));
+  else if(s.mat)openMat(s.mat);
   else if(s.go){$('#dlg').close();go(...s.go.split(':'))}
-  else if('clear'in s){Object.assign(st,{q:'',cat:'',src:'',type:'',ep:'',ak:''});st.g={};$('#q').value='';all()}
+  else if('clear'in s){Object.assign(st,{cat:'',src:'',type:'',ep:'',ak:'',tv:'',tf:'',rw:'',g:{},ln:{}});setQ('');all()}
   else if(s.s){const c=b.closest('.card'),[k,id]=c.id.split('-'),x=(k=='cookie'?C:P)[id],p=c.querySelector('.txt p');
     p.innerHTML=th(x[s.s]);p.className=s.s=='st'?'st':'';b.parentNode.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z==b))}
-  else if(s.k){const v=s.v;if(s.k=='g')st.g[st.tab]=v;else st[s.k]=v;if(s.k=='gv')history.replaceState(null,'',v=='crystal'?'#gacha/crystal':'#gacha');if(s.k=='av'||s.k=='bv')st.ak='';
+  else if(s.k){const v=s.v;const tag=!b.closest('#tools');if(s.k=='g'||s.k=='ln')st[s.k][st.tab]=v;else st[s.k]=v;if(s.k=='gv')history.replaceState(null,'',v=='crystal'?'#gacha/crystal':'#gacha');if(s.k=='av'||s.k=='bv')st.ak='';
     const sc=b.parentNode.scrollLeft,row=b.parentNode.className;tools();body();
-    const n=document.querySelector(`#tools [data-k="${s.k}"][data-v="${v}"]`);n.focus({preventScroll:true});if(row.includes('cats'))n.parentNode.scrollLeft=sc}
+    const n=document.querySelector(`#tools [data-k="${s.k}"][data-v="${v}"]`);n.focus({preventScroll:true});if(row.includes('cats'))n.parentNode.scrollLeft=sc;if(tag)scrollTo(0,0)}
 });
 document.addEventListener('change',e=>{if(e.target.matches('select[data-k]')){st[e.target.dataset.k]=e.target.value;body()}});
-let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value.trim();if(st.tab=='gacha')return st.q&&go('treasure');nav();body();scrollTo(0,0)},150)});
+let tm;document.addEventListener('input',e=>{if(!e.target.matches('.qs'))return;clearTimeout(tm);const i=e.target;tm=setTimeout(()=>{st.q=i.value.trim();document.querySelectorAll('.qs').forEach(x=>x!=i&&(x.value=i.value));if(st.tab=='gacha')return st.q&&go('treasure');nav();body();if(i.id=='q')scrollTo(0,0)},150)});
 </script>
 <script src="assets/gacha.js?v=cdce4850"></script>
 <script>
