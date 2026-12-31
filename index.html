@@ -66,6 +66,12 @@ main{padding-block:12px 60px}
 .txt p{margin:auto;padding:12px 0;text-align:center;font-weight:500;font-size:18px;line-height:1.72;text-wrap:balance;max-width:36em}
 .txt p.st{font-weight:400;font-size:16px;text-wrap:pretty;white-space:pre-line}
 .tiles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pn{flex:1;display:flex;flex-direction:column}
+.hb{list-style:none;margin:auto;padding:12px 0;display:grid;gap:10px;width:100%;max-width:460px}
+.hb li{display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center;background:#f3f3f3;border-radius:18px;padding:8px 14px 8px 8px}
+.hb .tile{width:68px;height:68px;border-radius:14px;padding:4px}.hb .tile>img{max-width:56px;max-height:56px}
+.hb b,.hb span{display:block}.hb b{font-weight:600}.hb div>span{font-size:15.5px;line-height:1.5}
+.card .seg small{display:inline-block;min-width:20px;border-radius:10px;background:var(--gold);color:#3b2005;font-size:13px;line-height:20px;text-align:center;opacity:1}
 .tile{width:104px;height:104px;border-radius:20px;background:#fff;box-shadow:0 0 6px #0003;display:grid;place-items:center;padding:8px}
 .tile:hover{box-shadow:0 0 0 3px var(--gold)}
 .tile>img{max-width:84px;max-height:84px}
@@ -183,7 +189,8 @@ nav{flex:1 0 100%;order:2}h1{flex:1}
  .stars{gap:8px}.stars li{flex:0 0 100%;flex-direction:row;padding:8px 14px;gap:10px}.sn{width:74px;font-size:16px}.stars .re{flex-direction:row;gap:12px;min-width:0}.stars .rw{width:44px;height:44px}.stars .rn{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;text-align:left}.stars .rn>span{display:block;min-height:0;font-size:14.5px}.stars .rn b{font-size:14.5px}
  .all{columns:1}.twr .re{width:150px;gap:8px}.tot div:first-child b{font-size:24px}
 }
-@media(max-width:350px){.pan .gs .chip.ex img{display:none}.stars li{min-height:78px}.twr li{min-height:80px}}
+@media(max-width:480px){.card .seg button{padding-inline:12px}}
+@media(max-width:350px){.card .seg button{padding-inline:7px;font-size:13px;white-space:nowrap}.card .seg small{min-width:16px;font-size:11px;line-height:16px}.pan .gs .chip.ex img{display:none}.stars li{min-height:78px}.twr li{min-height:80px}}
 </style>
 <link rel="stylesheet" href="assets/gacha.css?v=8a041fa0">
 </head>
@@ -197,9 +204,9 @@ nav{flex:1 0 100%;order:2}h1{flex:1}
 <main id="main" role="tabpanel"></main>
 <footer class="fan">เว็บนี้จัดทำโดยแฟนเกม ไม่ได้เป็นเว็บทางการและไม่เกี่ยวข้องกับ Devsisters ภาพ ชื่อ และข้อความจากเกมเป็นลิขสิทธิ์ของ Devsisters</footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
-<script src="assets/data.js?v=1786dc5f"></script>
+<script src="assets/data.js?v=d121914f"></script>
 <script src="assets/custom.js?v=053da4f0"></script>
-<script src="assets/merge.js?v=ab48dde7"></script>
+<script src="assets/merge.js?v=21932c49"></script>
 <script>
 mergeCustom(DB,window.CUSTOM);
 /* ช่องค้นหารวมบนแถบหัวเว็บ: ปิดไว้ เปลี่ยนเป็น true เพื่อนำกลับมาใช้ (ทำงานร่วมกับช่องค้นหาในแผ่นตัวกรอง) */
@@ -238,8 +245,9 @@ const rew=r=>{const [n,q]=RT(r),h=`${RP(r)}<span class="rn"><span>${esc(n)}</spa
 const AI={party:['partyrun.png','ปาร์ตี้รัน'],once:['once.png','ครั้งเดียว'],stack:['Stack.png.png','สะสม']};
 /* ดัชนีค้นหา: ชื่อ ความสามารถ เนื้อเรื่อง คอมโบ */
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
-for(const x of DB.cookies)x.q=norm([x.n,x.en,x.ab,x.st,x.sk,x.pw,x.un,...x.ln.map(k=>LN[k]),...x.bo.flatMap(b=>[P[b[0]]?.n,b[1]]),T[x.tr]?.n].join('|'));
-for(const x of DB.pets)x.q=norm([x.n,x.ab,x.st,x.sk,x.sm,x.ht,...x.ln.map(k=>LN[k]),...x.bo.flatMap(b=>[C[b[0]]?.n,b[1]]),T[x.tr]?.n].join('|'));
+const hq=(x,o)=>x.hb.length?['คอมโบลับ',...x.hb.flatMap(b=>[o[b[0]]?.n,b[1]])]:[];
+for(const x of DB.cookies)x.q=norm([x.n,x.en,x.ab,x.st,x.sk,x.pw,x.un,...x.ln.map(k=>LN[k]),...x.bo.flatMap(b=>[P[b[0]]?.n,b[1]]),T[x.tr]?.n,...hq(x,P)].join('|'));
+for(const x of DB.pets)x.q=norm([x.n,x.ab,x.st,x.sk,x.sm,x.ht,...x.ln.map(k=>LN[k]),...x.bo.flatMap(b=>[C[b[0]]?.n,b[1]]),T[x.tr]?.n,...hq(x,C)].join('|'));
 for(const x of DB.treasures)x.q=norm([x.n,x.bn,...x.e,...(x.be||[]),x.h,x.d].join('|'));
 for(const x of DB.materials)x.q=norm(x.n+'|'+x.d);
 for(const x of DB.towers)x.q=norm([x.n,...x.m,...x.r.map(RN),TV[x.v][0]].join('|'));
@@ -267,6 +275,13 @@ const goTile=(tab,x)=>x?`<button class="tile" data-cp="${tab}:${x.id}" title="${
 
 const lines=x=>{const a=(l,c='')=>`<span${c}>${l}</span>`;return `<div class="lns" aria-label="สายการวิ่ง">${x.ln.length>1?a('ทักษะผสม',' class="mx"'):''}${x.ln.map(k=>a(LN[k])).join('')}</div>`};
 const hatch=x=>(/^ฟัก/.test(x.ht)?'สามารถสุ่มได้จากการฟักไข่ระดับ':'เงื่อนไขการได้รับ')+' : '+esc(x.ht||'ไม่มีข้อมูล');
+/* ช่องข้อความบนการ์ด: ความสามารถ / คอมโบลับ / เนื้อเรื่อง */
+const secret=(x,kind)=>{const o=kind=='cookie'?P:C;return x.hb.filter(b=>o[b[0]])};
+function panel(x,kind,k){
+  if(k!='hb')return `<p${k=='st'?' class="st"':''}>${th(x[k])}</p>`;
+  const ck=kind=='cookie',l=secret(x,kind);
+  return l.length?`<ul class="hb">${l.map(b=>{const o=(ck?P:C)[b[0]];return `<li>${goTile(ck?'pet':'cookie',o)}<div><b>${esc(o.n)}</b><span>${esc(b[1])}</span></div></li>`}).join('')}</ul>`:`<p class="st">${ck?'คุกกี้':'เพ็ท'}ตัวนี้ไม่มีคอมโบลับ</p>`;
+}
 function card(x,kind){
   const ck=kind=='cookie', part=ck?P:C, bo=x.bo.filter(b=>part[b[0]]);
   const same=new Set(bo.map(b=>b[1])).size<2;
@@ -276,8 +291,8 @@ function card(x,kind){
   <div class="left">${gi(x.g)}<div class="pic">${pic}</div><h2>${esc(x.n)}</h2>
    <div class="pill"><span>${ck?`<img src="assets/hp.png" alt="พลังชีวิต"><em>${x.hp??'ไม่มีข้อมูล'}</em>`:`<em>${esc(x.sm||'ทำงานตลอดเวลา')}</em>`}</span></div></div>
   <div class="right"><div class="mid"><div class="txt">
-    <div class="seg"><button data-s="ab" aria-pressed="true">ความสามารถ</button><button data-s="st" aria-pressed="false">เนื้อเรื่อง</button></div>
-    <p>${th(x.ab)}</p>${lines(x)}</div>
+    <div class="seg"><button data-s="ab" aria-pressed="true">ความสามารถ</button><button data-s="hb" aria-pressed="false">คอมโบลับ${secret(x,kind).length?` <small>${secret(x,kind).length}</small>`:''}</button><button data-s="st" aria-pressed="false">เนื้อเรื่อง</button></div>
+    <div class="pn">${panel(x,kind,'ab')}</div>${lines(x)}</div>
    <div class="side"><div class="tiles${bo.length>1?' many':''}">${bo.map(b=>goTile(ck?'pet':'cookie',part[b[0]])).join('')}${trTile(x.tr)}</div>
     <div class="cap">${bo.length?(ck?'เพ็ทและสมบัติประจำตัว':'คุกกี้และสมบัติประจำตัว'):'สมบัติประจำตัว'}</div>
     <div class="combo"><div>${combo}</div><span>คอมโบโบนัส</span></div></div></div>
@@ -457,8 +472,8 @@ document.addEventListener('click',e=>{
   else if(s.mat)openMat(s.mat);
   else if(s.go){$('#dlg').close();go(...s.go.split(':'))}
   else if('clear'in s){Object.assign(st,{cat:'',src:'',type:'',ep:'',ak:'',tv:'',tf:'',rw:'',g:{},ln:{}});setQ('');all()}
-  else if(s.s){const c=b.closest('.card'),[k,id]=c.id.split('-'),x=(k=='cookie'?C:P)[id],p=c.querySelector('.txt p');
-    p.innerHTML=th(x[s.s]);p.className=s.s=='st'?'st':'';b.parentNode.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z==b))}
+  else if(s.s){const c=b.closest('.card'),[k,id]=c.id.split('-'),x=(k=='cookie'?C:P)[id],p=c.querySelector('.pn');
+    p.innerHTML=panel(x,k,s.s);b.parentNode.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z==b))}
   else if(s.k){const v=s.v;const tag=!b.closest('#tools');if(s.k=='g'||s.k=='ln')st[s.k][st.tab]=v;else st[s.k]=v;if(s.k=='gv')history.replaceState(null,'',v=='crystal'?'#gacha/crystal':'#gacha');if(s.k=='av'||s.k=='bv')st.ak='';
     const sc=b.parentNode.scrollLeft,row=b.parentNode.className;tools();body();
     const n=document.querySelector(`#tools [data-k="${s.k}"][data-v="${v}"]`);n.focus({preventScroll:true});if(row.includes('cats'))n.parentNode.scrollLeft=sc;if(tag)scrollTo(0,0)}
